@@ -1,0 +1,37 @@
+[features]
+resolution = false
+skip-lint = false
+
+[programs.localnet]
+# Jupiter V6 program for swaps
+jupiter_v6 = "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4"
+
+[registry]
+url = "https://api.anchor.projectserum.com"
+
+[provider]
+cluster = "Localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
+
+[test]
+startup_wait = 5000
+shutdown_wait = 2000
+upgradeable = false
+
+[[test.genesis]]
+address = "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4"
+program = "jupiter-v6.so"
+
+[test.validator]
+url = "https://api.mainnet-beta.solana.com"
+clone = [
+  { address = "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4" },
+  { address = "So11111111111111111111111111111111111111112" },
+  { address = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" },
+]
+bind_address = "0.0.0.0"
+rpc_port = 8899
+rpc_bind_address = "0.0.0.0"

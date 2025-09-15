@@ -1,0 +1,73 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradients for the logo -->
+    <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00e6ff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#0099cc;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0066ff;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="secondaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Glow filter -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Shadow filter -->
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Background circle with subtle gradient -->
+  <circle cx="24" cy="24" r="22" fill="url(#primaryGradient)" opacity="0.1" filter="url(#glow)"/>
+  
+  <!-- Main logo shape - Abstract "T" and "B" combined -->
+  <g filter="url(#shadow)">
+    <!-- Token symbol (hexagon) -->
+    <path d="M24 8 L32 13 L32 23 L24 28 L16 23 L16 13 Z" 
+          fill="url(#primaryGradient)" 
+          stroke="#00e6ff" 
+          stroke-width="1" 
+          filter="url(#glow)"/>
+    
+    <!-- Inner "TB" monogram -->
+    <g fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="10">
+      <!-- T -->
+      <path d="M19 15 L19 17 L21 17 L21 24 L23 24 L23 17 L25 17 L25 15 Z" fill="#0a0f1c"/>
+      <!-- B -->
+      <path d="M26 15 L26 24 L30 24 C31 24 32 23 32 22 C32 21.5 31.5 21 31 21 C31.5 20.5 32 20 32 19 C32 18 31 17 30 17 L26 15 Z M28 17 L29.5 17 C30 17 30 17.5 30 18 C30 18.5 30 19 29.5 19 L28 19 Z M28 20 L29.5 20 C30 20 30.5 20.5 30.5 21.5 C30.5 22.5 30 22 29.5 22 L28 22 Z" fill="#0a0f1c"/>
+    </g>
+  </g>
+  
+  <!-- Trading arrows indicating movement -->
+  <g opacity="0.8">
+    <!-- Up arrow (buy) -->
+    <path d="M12 36 L12 32 L10 34 L14 34 L12 32" fill="url(#secondaryGradient)" filter="url(#glow)"/>
+    <!-- Down arrow (sell) -->
+    <path d="M36 36 L36 32 L38 34 L34 34 L36 32" fill="#ef4444" opacity="0.8" filter="url(#glow)"/>
+  </g>
+  
+  <!-- Decorative elements -->
+  <circle cx="8" cy="8" r="2" fill="#00e6ff" opacity="0.3">
+    <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="40" cy="8" r="2" fill="#00e6ff" opacity="0.3">
+    <animate attributeName="opacity" values="0.8;0.3;0.8" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="8" cy="40" r="2" fill="#00e6ff" opacity="0.3">
+    <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="40" cy="40" r="2" fill="#00e6ff" opacity="0.3">
+    <animate attributeName="opacity" values="0.8;0.3;0.8" dur="2s" repeatCount="indefinite"/>
+  </circle>
+</svg>
+
